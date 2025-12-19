@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #4F46E5;
+  --color-secondary: #10B981;
+  
+  --animate-blob: blob 7s infinite;
+  
+  @keyframes blob {
+    0% { transform: translate(0px, 0px) scale(1); }
+    33% { transform: translate(30px, -50px) scale(1.1); }
+    66% { transform: translate(-20px, 20px) scale(0.9); }
+    100% { transform: translate(0px, 0px) scale(1); }
+  }
+}
+
+/* 
+  ROOT VARIABLES
+  Define semantic colors for the entire app here.
+  This ensures Light vs Dark mode is consistent everywhere.
+*/
+:root {
+  /* Light Mode (Default) */
+  --bg-page: #F3F4F6;         /* Light gray background */
+  --bg-card: rgba(255, 255, 255, 0.85); /* Highly opaque white for readability */
+  --text-main: #111827;       /* Nearly black */
+  --text-muted: #4B5563;      /* Dark gray */
+  --border-color: #E5E7EB;
+  --input-bg: #FFFFFF;
+  --primary-color: #4F46E5;
+}
+
+/* Dark Mode Overrides */
+/* The class .dark is added to the <html> tag by ThemeContext */
+:root[class~="dark"] {
+  --bg-page: #0F172A;         /* Slate 900 */
+  --bg-card: rgba(30, 41, 59, 0.85); /* Slate 800 */
+  --text-main: #F9FAFB;       /* White */
+  --text-muted: #94A3B8;      /* Slate 400 */
+  --border-color: #334155;
+  --input-bg: #1E293B;
+}
+
+/* Global Reset */
+body {
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  margin: 0;
+  min-height: 100vh;
+}
+
+/* 
+  UTILITY CLASSES
+  Use these instead of hardcoded tailwind colors for consistency 
+*/
+
+.page-container {
+  min-height: 100vh;
+  width: 100%;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden; /* For blob animations */
+}
+
+.glass-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  border-radius: 1rem;
+  transition: all 0.3s ease;
+}
+
+.text-primary-adaptive {
+  color: var(--text-main);
+}
+
+.text-muted-adaptive {
+  color: var(--text-muted);
+}
+
+/* Inputs */
+.input-adaptive {
+  width: 100%;
+  padding: 0.75rem 1rem 0.75rem 2.5rem; /* Space for icon */
+  background-color: var(--input-bg);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  border-radius: 0.5rem;
+  outline: none;
+  transition: all 0.2s;
+}
+
+.input-adaptive:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+}
+
+.input-adaptive::placeholder {
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+
+/* Buttons */
+.btn-primary {
+  width: 100%;
+  padding: 0.75rem;
+  background-color: var(--primary-color);
+  color: white;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: filter 0.2s transform 0.2s;
+}
+
+.btn-primary:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
