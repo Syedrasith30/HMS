@@ -1,4 +1,4 @@
-# Antigravity Hospital Management System (HMS)
+# Hospital Management System (HMS)
 
 A complete futuristic Hospital Management System built with MERN stack + Tailwind CSS + Vite.
 
